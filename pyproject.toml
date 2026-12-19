@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harness-doctor"
+version = "0.1.0"
+description = "Find the harness bugs hiding in your agent traces: bare 'success' replies, cut-off errors, vague tool errors, killed servers, loops"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Yadavi Thirwani" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["agents", "coding-agents", "agent-harness", "llm", "evaluation", "observability", "traces"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+harness-doctor = "harness_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
